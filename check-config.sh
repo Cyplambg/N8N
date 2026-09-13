@@ -49,11 +49,13 @@ else
     error "Docker n'est pas installé"
 fi
 
-# 2. Vérifier docker-compose
+# 2. Vérifier docker compose
 echo ""
 echo "🔧 Docker Compose..."
-if command -v docker-compose &> /dev/null; then
-    success "Docker Compose est installé"
+if docker compose version &> /dev/null; then
+    success "Docker Compose est installé ($(docker compose version | head -1))"
+elif command -v docker-compose &> /dev/null; then
+    warning "docker-compose v1 détecté (préfère docker compose v2)"
 else
     error "Docker Compose n'est pas installé"
 fi
@@ -99,7 +101,7 @@ if [ -f docker-compose.yml ]; then
     success "Fichier docker-compose.yml existe"
     
     # Vérifier la syntaxe
-    if docker-compose config &> /dev/null; then
+    if docker compose config &> /dev/null || docker-compose config &> /dev/null; then
         success "Syntaxe docker-compose.yml valide"
     else
         error "Erreur de syntaxe dans docker-compose.yml"
@@ -130,7 +132,7 @@ if command -v psql &> /dev/null; then
     
     if [ "$DB_PASSWORD" != "your_supabase_password_here" ] && [ -n "$DB_PASSWORD" ]; then
         # Tester la connexion
-        if PGPASSWORD="$DB_PASSWORD" psql -h db.vtnqdcxaugstcxkmkpke.supabase.co -U postgres -d postgres -c "SELECT 1" &> /dev/null; then
+        if PGPASSWORD="$DB_PASSWORD" psql -h aws-0-eu-west-1.pooler.supabase.com -p 6543 -U postgres.vtnqdcxaugstcxkmkpke -d postgres -c "SELECT 1" &> /dev/null; then
             success "Connexion Supabase OK"
         else
             error "Impossible de se connecter à Supabase"

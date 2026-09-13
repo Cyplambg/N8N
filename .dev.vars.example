@@ -1,0 +1,13 @@
+# Variables d'environnement pour le développement local avec Wrangler
+# Copiez ce fichier vers .dev.vars et remplissez les valeurs
+
+# URL de votre instance n8n backend (Railway, Render, etc.)
+N8N_BACKEND_URL=https://your-n8n-instance.railway.app
+
+# Mot de passe de la base Supabase
+DB_PASSWORD=Cypla2705.mbg
+
+# Clé de chiffrement n8n
+N8N_ENCRYPTION_KEY=e4QdZxpFQoTWIN1yI8cxc1RzmV65AaYUvx864QXe5dY=
+
+# Note: En production, utilisez wrangler secret put au lieu de ce fichier

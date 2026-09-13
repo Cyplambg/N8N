@@ -24,7 +24,7 @@ Ce guide explique comment déployer n8n localement avec Docker et Supabase.
 ```bash
 # Ubuntu/Debian
 sudo apt update
-sudo apt install docker.io docker-compose
+sudo apt install docker.io docker compose
 
 # Démarre Docker
 sudo systemctl start docker
@@ -83,7 +83,7 @@ chmod +x docker-run.sh
 
 **Ou manuellement** :
 ```bash
-docker-compose --env-file .env.docker up -d
+docker compose --env-file .env.docker up -d
 ```
 
 ### Étape 4 : Accéder à n8n
@@ -100,43 +100,43 @@ docker-compose --env-file .env.docker up -d
 
 ### Voir les logs en temps réel
 ```bash
-docker-compose logs -f n8n
+docker compose logs -f n8n
 ```
 
 ### Arrêter n8n
 ```bash
-docker-compose down
+docker compose down
 ```
 
 ### Redémarrer n8n
 ```bash
-docker-compose restart n8n
+docker compose restart n8n
 ```
 
 ### Voir le statut
 ```bash
-docker-compose ps
+docker compose ps
 ```
 
 ### Mettre à jour n8n
 ```bash
 # Arrêter
-docker-compose down
+docker compose down
 
-# Modifier la version dans docker-compose.yml
-# FROM: image: n8nio/n8n:1.68.0
-# TO:   image: n8nio/n8n:1.69.0
+# Modifier la version dans Dockerfile (et docker compose.yml si build)
+# FROM: image: n8nio/n8n:2.26.7
+# TO:   image: n8nio/n8n:2.27.0
 
 # Télécharger la nouvelle image
-docker-compose pull
+docker compose pull
 
 # Redémarrer
-docker-compose --env-file .env.docker up -d
+docker compose --env-file .env.docker up -d
 ```
 
 ### Supprimer complètement n8n (y compris les données)
 ```bash
-docker-compose down -v
+docker compose down -v
 ```
 
 ---
@@ -158,7 +158,7 @@ docker-compose down -v
    ```
 5. Redémarre :
    ```bash
-   docker-compose restart n8n
+   docker compose restart n8n
    ```
 
 ⚠️ **Attention** : L'URL change à chaque redémarrage de ngrok (gratuit).
@@ -208,7 +208,7 @@ n8n.ton-domaine.com {
 Après la première connexion :
 1. Modifie `.env.docker`
 2. Change `N8N_PASSWORD`
-3. Redémarre : `docker-compose restart n8n`
+3. Redémarre : `docker compose restart n8n`
 
 ### 2. Clé de chiffrement
 
@@ -265,10 +265,10 @@ curl http://localhost:5678/healthz
 
 ```bash
 # Voir les logs d'erreur
-docker-compose logs n8n
+docker compose logs n8n
 
 # Vérifier la configuration
-docker-compose config
+docker compose config
 ```
 
 ### Erreur de connexion à Supabase
@@ -290,7 +290,7 @@ netstat -ano | findstr :5678
 # Linux/Mac
 lsof -i :5678
 
-# Change le port dans docker-compose.yml
+# Change le port dans docker compose.yml
 ports:
   - "8080:5678"  # Utilise le port 8080 à la place
 ```
@@ -299,16 +299,16 @@ ports:
 
 ```bash
 # Arrêter et supprimer tout
-docker-compose down -v
+docker compose down -v
 
 # Supprimer l'image
-docker rmi n8nio/n8n:1.68.0
+docker rmi n8nio/n8n:2.26.7
 
 # Nettoyer Docker
 docker system prune -a
 
 # Redémarrer
-docker-compose --env-file .env.docker up -d
+docker compose --env-file .env.docker up -d
 ```
 
 ---
@@ -341,7 +341,7 @@ Voir [SUPABASE_SETUP.md](SUPABASE_SETUP.md#-backups)
 ### Limiter la RAM utilisée
 
 ```yaml
-# Dans docker-compose.yml, ajoute :
+# Dans docker compose.yml, ajoute :
 services:
   n8n:
     deploy:
@@ -353,7 +353,7 @@ services:
 ### Augmenter les performances
 
 ```yaml
-# Dans docker-compose.yml, ajoute :
+# Dans docker compose.yml, ajoute :
 environment:
   - N8N_CONCURRENCY_PRODUCTION_LIMIT=10
   - EXECUTIONS_TIMEOUT=300
@@ -362,7 +362,7 @@ environment:
 ### Logs rotatifs
 
 ```yaml
-# Dans docker-compose.yml, ajoute :
+# Dans docker compose.yml, ajoute :
 services:
   n8n:
     logging:
@@ -388,7 +388,7 @@ services:
 - [ ] Mot de passe Supabase récupéré
 - [ ] Clé de chiffrement générée
 - [ ] `.env.docker` configuré
-- [ ] n8n démarré avec `docker-compose up -d`
+- [ ] n8n démarré avec `docker compose up -d`
 - [ ] Accès à http://localhost:5678
 - [ ] Connexion réussie avec admin
 - [ ] Mot de passe changé

@@ -20,11 +20,11 @@ services:
       - key: DB_POSTGRESDB_USER
         value: postgres.vtnqdcxaugstcxkmkpke
       - key: DB_POSTGRESDB_PASSWORD
-        value: Cypla2705.mbg
+        sync: false
       - key: DB_POSTGRESDB_SSL
-        value: false
+        value: true
       - key: DB_POSTGRESDB_POOL_SIZE
-        value: 2
+        value: 3
 
       # --- n8n Configuration ---
       - key: PORT
@@ -44,9 +44,9 @@ services:
 
       # --- Webhook URL (à configurer après déploiement) ---
       - key: WEBHOOK_URL
-        value: https://n8n-ic76.onrender.com
+        sync: false
       - key: N8N_HOST
-        value: n8n-ic76.onrender.com
+        sync: false
 
       # --- Authentication ---
       - key: N8N_BASIC_AUTH_ACTIVE

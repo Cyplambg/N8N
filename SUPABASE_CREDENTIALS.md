@@ -20,12 +20,18 @@ Utilise ces valeurs dans les **Environment Variables** de ton service Render :
 ### Variables à configurer
 
 ```
-DB_POSTGRESDB_HOST=db.vtnqdcxaugstcxkmkpke.supabase.co
+# Pooler (recommandé, IPv4, port 6543)
+DB_POSTGRESDB_HOST=aws-0-eu-west-1.pooler.supabase.com
 DB_POSTGRESDB_DATABASE=postgres
-DB_POSTGRESDB_PORT=5432
-DB_POSTGRESDB_USER=postgres
+DB_POSTGRESDB_PORT=6543
+DB_POSTGRESDB_USER=postgres.vtnqdcxaugstcxkmkpke
 DB_POSTGRESDB_PASSWORD=[À RÉCUPÉRER DANS SUPABASE]
 DB_POSTGRESDB_SSL=true
+
+# Alternative directe (IPv6 uniquement, peut échouer en Docker)
+# DB_POSTGRESDB_HOST=db.vtnqdcxaugstcxkmkpke.supabase.co
+# DB_POSTGRESDB_PORT=5432
+# DB_POSTGRESDB_USER=postgres
 ```
 
 ---

@@ -1,0 +1,39 @@
+name = "n8n-cloudflare"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Variables d'environnement
+[vars]
+ENVIRONMENT = "production"
+N8N_BACKEND_URL = "https://n8n-ic76.onrender.com"
+
+# Configuration Durable Objects pour le stockage d'état
+[[durable_objects.bindings]]
+name = "N8N_STATE"
+class_name = "N8NState"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["N8NState"]
+
+# KV pour le cache des webhooks
+[[kv_namespaces]]
+binding = "N8N_CACHE"
+id = "b4656dda55334301b30db9d68d82b248"
+
+# D1 Database (optionnel - décommenter si activé)
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "n8n-workflows"
+# database_id = "your-database-id"
+
+# R2 pour stocker les fichiers (optionnel - décommenter si activé)
+# [[r2_buckets]]
+# binding = "N8N_FILES"
+# bucket_name = "n8n-files"
+
+# Secrets (à configurer avec: wrangler secret put)
+# wrangler secret put DB_PASSWORD
+# wrangler secret put N8N_ENCRYPTION_KEY
+# wrangler secret put SUPABASE_PASSWORD

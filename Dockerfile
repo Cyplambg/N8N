@@ -1,4 +1,4 @@
-FROM python:3-alpine AS python-build
+FROM python:3.14-alpine AS python-build
 
 FROM n8nio/n8n:2.26.7
 

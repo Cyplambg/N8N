@@ -229,7 +229,7 @@ for (let i = 0; i < items.length; i += batchSize) {
 ```dockerfile
 # La version de n8n existe-t-elle ?
 # Vérifiez sur : https://hub.docker.com/r/n8nio/n8n/tags
-FROM n8nio/n8n:1.68.0
+FROM n8nio/n8n:2.26.7
 ```
 
 **B. Vérifiez render.yaml**

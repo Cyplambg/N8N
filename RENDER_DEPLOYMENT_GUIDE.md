@@ -69,7 +69,7 @@ Dans le dashboard Render :
 ```
 DB_POSTGRESDB_HOST = aws-0-eu-west-1.pooler.supabase.com
 DB_POSTGRESDB_USER = postgres.vtnqdcxaugstcxkmkpke
-DB_POSTGRESDB_PASSWORD = Cypla2705.mbg
+DB_POSTGRESDB_PASSWORD = VOTRE_MOT_DE_PASSE_SUPABASE
 ```
 
 4. **Configurez l'URL** :
@@ -122,7 +122,7 @@ DB_POSTGRESDB_HOST = aws-0-eu-west-1.pooler.supabase.com
 DB_POSTGRESDB_DATABASE = postgres
 DB_POSTGRESDB_PORT = 6543
 DB_POSTGRESDB_USER = postgres.vtnqdcxaugstcxkmkpke
-DB_POSTGRESDB_PASSWORD = Cypla2705.mbg
+DB_POSTGRESDB_PASSWORD = VOTRE_MOT_DE_PASSE_SUPABASE
 DB_POSTGRESDB_SSL = true
 
 # n8n Configuration
@@ -138,7 +138,7 @@ N8N_BASIC_AUTH_USER = admin
 N8N_BASIC_AUTH_PASSWORD = VotreMotDePasseSecurise123!
 
 # Security
-N8N_ENCRYPTION_KEY = e4QdZxpFQoTWIN1yI8cxc1RzmV65AaYUvx864QXe5dY=
+N8N_ENCRYPTION_KEY = VOTRE_CLE_GENEREZ_AVEC_openssl_rand_-base64_32
 
 # Localization
 GENERIC_TIMEZONE = Europe/Paris

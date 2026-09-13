@@ -58,14 +58,14 @@ fi
 echo ""
 echo "📦 Démarrage du conteneur Docker..."
 
-# Démarrer avec docker-compose
-docker-compose --env-file .env.docker up -d
+# Démarrer avec docker compose
+docker compose --env-file .env.docker up -d
 
 echo ""
 echo "✅ n8n est en cours de démarrage..."
 echo ""
 echo "📊 Pour voir les logs :"
-echo "   docker-compose logs -f n8n"
+echo "   docker compose logs -f n8n"
 echo ""
 echo "🌐 Accède à n8n sur : http://localhost:5678"
 echo ""
@@ -76,5 +76,5 @@ echo ""
 echo "⚠️  Change le mot de passe après la première connexion !"
 echo ""
 echo "🛑 Pour arrêter n8n :"
-echo "   docker-compose down"
+echo "   docker compose down"
 echo ""

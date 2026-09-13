@@ -18,12 +18,23 @@
 
 ## 📦 Installation
 
-Tu as **deux options** pour déployer n8n :
+Tu as **trois options** pour déployer n8n :
 
-### Option 1 : Déploiement sur Render (Cloud, Gratuit)
+### 🌟 Option 1 : Cloudflare Workers (Edge, Ultra-Rapide)
+Architecture hybride pour des webhooks ultra-rapides depuis 300+ datacenters.
+- ⚡ Latence < 50ms pour les webhooks
+- 🌍 CDN global Cloudflare
+- 🆓 Plan gratuit : 100k requêtes/jour
+- 🚀 Scale automatique
+
+📖 **[Guide Cloudflare](CLOUDFLARE_DEPLOYMENT.md)** | **[Démarrage Rapide (5 min)](QUICK_START_CLOUDFLARE.md)**
+
+### Option 2 : Déploiement sur Render/Railway (Cloud)
 Idéal pour un accès depuis n'importe où, sans gérer de serveur.
+- 📖 **[Guide Render](RENDER_DEPLOYMENT_GUIDE.md)** (Gratuit avec limitations)
+- 📖 **[Guide Railway](RAILWAY_DEPLOYMENT.md)** (5$/mois, recommandé)
 
-### Option 2 : Déploiement Docker Local (Gratuit)
+### Option 3 : Déploiement Docker Local
 Idéal pour un contrôle total et des tests en local.
 📖 **[Guide complet Docker](docs/DOCKER_DEPLOYMENT.md)**
 
@@ -51,9 +62,10 @@ Idéal pour un contrôle total et des tests en local.
 5. **Configurez la base de données Supabase** :
    - Allez dans Dashboard > n8n (votre service) > Environment
    - Configurez ces variables avec vos informations Supabase :
-     - `DB_POSTGRESDB_HOST` : `db.xxxxxx.supabase.co`
-     - `DB_POSTGRESDB_USER` : `postgres`
+     - `DB_POSTGRESDB_HOST` : `aws-0-eu-west-1.pooler.supabase.com`
+     - `DB_POSTGRESDB_USER` : `postgres.vtnqdcxaugstcxkmkpke` (format pooler)
      - `DB_POSTGRESDB_PASSWORD` : votre mot de passe Supabase
+     - `DB_POSTGRESDB_PORT` : `6543` / `DB_POSTGRESDB_SSL` : `true`
    - Sauvegardez les changements
 6. **Configurez l'URL des webhooks** :
    - Copiez l'URL de votre service (lien violet dans l'en-tête)
@@ -145,8 +157,8 @@ Vous pouvez modifier ces valeurs dans le dashboard Render :
 
 ### Nettoyage automatique
 
-- Les anciennes exécutions sont supprimées après **7 jours** (168 heures)
-- Modifiable via `EXECUTIONS_DATA_MAX_AGE`
+- Les anciennes exécutions sont supprimées après **1 jour** (24 heures)
+- Modifiable via `EXECUTIONS_DATA_MAX_AGE` (168 = 7 jours)
 
 ---
 
@@ -236,9 +248,14 @@ Connectez-vous à [supabase.com](https://supabase.com) et accédez au Table Edit
 - ✅ Connexion SSL activée
 - ✅ Documentation enrichie
 
+### Version 2.2 (2026-06-24)
+- ✅ Python 3.14 intégré pour nœud Code
+- ✅ Optimisations pooler Supabase (port 6543, IPv4, pool 3)
+- ✅ Fix Render (NODE_OPTIONS, heap, SSL)
+- ✅ Secrets retirés du repo, harmonisation DB
 ### Version 2.0 (2026)
 - ✅ Authentification activée par défaut
-- ✅ Version fixe de n8n (1.68.0)
+- ✅ Version fixe de n8n (2.26.7)
 - ✅ Health checks améliorés
 - ✅ Nettoyage automatique des anciennes exécutions
 - ✅ Documentation enrichie

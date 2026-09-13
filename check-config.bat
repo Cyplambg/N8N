@@ -20,15 +20,20 @@ if %errorlevel% equ 0 (
     echo    → Lance Docker Desktop
 )
 
-REM 2. Vérifier docker-compose
+REM 2. Vérifier docker compose
 echo.
 echo 🔧 Docker Compose...
-docker-compose version >nul 2>&1
+docker compose version >nul 2>&1
 if %errorlevel% equ 0 (
     echo ✅ Docker Compose est installé
 ) else (
-    echo ❌ Docker Compose n'est pas installé
-    set /a ERRORS+=1
+    docker-compose version >nul 2>&1
+    if %errorlevel% equ 0 (
+        echo ⚠️  docker-compose v1 détecté (préfère docker compose v2)
+    ) else (
+        echo ❌ Docker Compose n'est pas installé
+        set /a ERRORS+=1
+    )
 )
 
 REM 3. Vérifier le fichier .env.docker
@@ -79,12 +84,17 @@ if exist docker-compose.yml (
     echo ✅ Fichier docker-compose.yml existe
     
     REM Vérifier la syntaxe
-    docker-compose config >nul 2>&1
+    docker compose config >nul 2>&1
     if %errorlevel% equ 0 (
         echo ✅ Syntaxe docker-compose.yml valide
     ) else (
-        echo ❌ Erreur de syntaxe dans docker-compose.yml
-        set /a ERRORS+=1
+        docker-compose config >nul 2>&1
+        if %errorlevel% equ 0 (
+            echo ✅ Syntaxe docker-compose.yml valide (v1)
+        ) else (
+            echo ❌ Erreur de syntaxe dans docker-compose.yml
+            set /a ERRORS+=1
+        )
     )
 ) else (
     echo ❌ Fichier docker-compose.yml introuvable
